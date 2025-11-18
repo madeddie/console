@@ -127,17 +127,17 @@ func injectConfigToMainJS(l logger.Interface, cfg *config.Config) string {
 		return ""
 	}
 
-	protocol := "http://"
+	// protocol := "http://"
 
 	requireHTTPSReplacement := ",requireHttps:!1"
 	if cfg.UI.RequireHTTPS {
 		requireHTTPSReplacement = ",requireHttps:!0"
-		protocol = "https://"
+		// protocol = "https://"
 	}
 
-	if cfg.TLS.Enabled {
-		protocol = "https://"
-	}
+	// if cfg.TLS.Enabled {
+	// 	protocol = "https://"
+	// }
 
 	// if there is a clientID, we assume oauth will be configured, so inject UI config values from YAML
 	if cfg.ClientID != "" {
@@ -158,7 +158,9 @@ func injectConfigToMainJS(l logger.Interface, cfg *config.Config) string {
 	}
 
 	data = injectPlaceholders(data, map[string]string{
-		"##CONSOLE_SERVER_API##": protocol + cfg.Host + ":" + cfg.Port,
+		// "##CONSOLE_SERVER_API##": protocol + cfg.Host + ":" + cfg.Port,
+		"##CONSOLE_SERVER_API##": cfg.HostURL,
+		"http://localhost:8181": cfg.HostURL,
 	})
 
 	// Write to /tmp

@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"os"
+	// "os"
 	"os/exec"
-	"runtime"
+	// "runtime"
 
 	"github.com/device-management-toolkit/go-wsman-messages/v2/pkg/security"
 
@@ -44,24 +44,24 @@ func main() {
 
 	handleEncryptionKey(cfg)
 
-	if os.Getenv("GIN_MODE") != "debug" {
-		go func() {
-			scheme := "http"
-			if cfg.TLS.Enabled {
-				scheme = "https"
-			}
-
-			browserError := openBrowser(scheme+"://localhost:"+cfg.Port, runtime.GOOS)
-			if browserError != nil {
-				panic(browserError)
-			}
-		}()
-	} else {
-		err = handleOpenAPIGeneration()
-		if err != nil {
-			log.Fatalf("Failed to generate OpenAPI spec: %s", err)
-		}
-	}
+	// if os.Getenv("GIN_MODE") != "debug" {
+	// 	go func() {
+	// 		scheme := "http"
+	// 		if cfg.TLS.Enabled {
+	// 			scheme = "https"
+	// 		}
+	//
+	// 		browserError := openBrowser(scheme+"://localhost:"+cfg.Port, runtime.GOOS)
+	// 		if browserError != nil {
+	// 			panic(browserError)
+	// 		}
+	// 	}()
+	// } else {
+	// 	err = handleOpenAPIGeneration()
+	// 	if err != nil {
+	// 		log.Fatalf("Failed to generate OpenAPI spec: %s", err)
+	// 	}
+	// }
 
 	runAppFunc(cfg)
 }
